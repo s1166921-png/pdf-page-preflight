@@ -73,6 +73,27 @@ class CliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertEqual(json.loads(result.stdout)["pages"][0]["status"], "nested_image_review")
 
+    def test_disjoint_tiles_flag_review_without_double_counting_overlaps(self):
+        from PIL import Image
+        from reportlab.lib.utils import ImageReader
+        pdf = Canvas(str(self.file), pagesize=(360, 480))
+        tile = ImageReader(Image.new("RGB", (16, 16), "black"))
+        for second_y in (228, 28):
+            pdf.drawImage(tile, 0, 28, 360, 200)
+            pdf.drawImage(tile, 0, second_y, 360, 200)
+            pdf.drawString(34, 12, "Fictional searchable footer")
+            pdf.showPage()
+        pdf.save()
+        result = self.run_cli()
+        report = json.loads(result.stdout)
+        self.assertEqual([p["status"] for p in report["pages"]],
+                         ["mixed_review", "text_present"])
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(report["review_pages"], [1])
+        for page, expected in zip(report["pages"], (0.833333, 0.416667)):
+            self.assertAlmostEqual(page["largest_top_level_image_fraction"], 0.416667)
+            self.assertAlmostEqual(page["top_level_image_union_fraction"], expected)
+
     def test_invalid_threshold_cannot_disable_scan_detection(self):
         make_demo(self.file)
         for value in ("0", "1.1", "nan", "inf"):
