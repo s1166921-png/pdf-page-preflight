@@ -1,0 +1,33 @@
+{
+  "grounded_rows": {
+    "true_positive": 11,
+    "false_positive": 2,
+    "false_negative": 2,
+    "recall": 0.8461538461538461,
+    "precision": 0.8461538461538461
+  },
+  "amount_tokens_on_page": {
+    "true_positive": 13,
+    "false_positive": 0,
+    "false_negative": 0,
+    "recall": 1.0,
+    "precision": 1.0
+  },
+  "duplicate_prediction_keys": 0,
+  "findings": [
+    {
+      "document_id": "swap-control",
+      "page_number": 1,
+      "statement_id": "FICT-C11",
+      "row_id": "P10",
+      "reason": "mismatched_amount"
+    },
+    {
+      "document_id": "swap-control",
+      "page_number": 1,
+      "statement_id": "FICT-C11",
+      "row_id": "P20",
+      "reason": "mismatched_amount"
+    }
+  ]
+}

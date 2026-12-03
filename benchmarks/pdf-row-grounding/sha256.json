@@ -1,0 +1,9 @@
+{
+  "labels.jsonl": "09dc5f515f3f445537e8ff1e51b7aa6340406de538aa1bfb4a7e54dc3019fb38",
+  "oracle.jsonl": "502ad23cbb89143cfce03bebb653c77c3c8d581a5be8d16695d8b5590d89d328",
+  "pdfs/row-boundary.pdf": "b3f006e9d4cce3d3fd2c815b0f5f2df51bd14679a93863f882bee83cd0944c08",
+  "pdfs/scan-with-footer.pdf": "dd182976510f3992d45d81e4225bba1595118252305e4a10d4f8ac2dc1b5a787",
+  "pdfs/statement-boundary.pdf": "8933767a8e545ba6911555ae03e57eeff83413db18a5015e7f9866f5c4622bc0",
+  "pdfs/swap-control.pdf": "d29f5d26511c0aaa96758c94121536aed204fae13363eac1cab269e611e9b9ce",
+  "swap-predictions.jsonl": "6d22b49d75c7182dd9a1c34cc06642fd87ca940cf8761f8d9832d3e176de6606"
+}

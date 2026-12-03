@@ -34,6 +34,10 @@ python preflight.py examples/demo.pdf
 
 不做 OCR、不读取账户、不生成凭证。图片边界框只作粗略估计，不精确考虑遮挡或任意裁剪路径；覆盖不足的小图或内容绘制方式特殊的页面可能漏报，大型装饰图片可能误报。不支持需要密码才能打开的 PDF。请勿把真实业务文件或报告贴到公开 Issue。
 
+## 研究样例 / Research benchmark
+
+[PDF Row Grounding Mini-Benchmark](benchmarks/pdf-row-grounding) 检查金额是否归到正确行。可直接复现：金额全部命中时，结果仍可能错行。独立评测，不是 PDF 预检器的输出。
+
 ## English
 
 Offline page-level screening for PDF extraction workflows. It reports page numbers, character counts, and image signals without emitting extracted content or modifying the input. Raster image bounds that cover enough of the page (including tiles), together with searchable text, trigger review; a text signal does not establish complete extraction. This is a heuristic, not OCR or table validation. It uses the locally installed [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) backend. Open only PDFs you trust.

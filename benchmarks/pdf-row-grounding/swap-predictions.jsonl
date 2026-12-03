@@ -1,0 +1,13 @@
+{"document_id": "row-boundary", "page_number": 1, "statement_id": "FICT-A11", "row_id": "X10", "label": "Opening balance", "amount": "+500.00", "currency": "EUR"}
+{"document_id": "row-boundary", "page_number": 1, "statement_id": "FICT-A11", "row_id": "X20", "label": "Closing adjustments for this period", "amount": "-12.70", "currency": "EUR"}
+{"document_id": "row-boundary", "page_number": 2, "statement_id": "FICT-A12", "row_id": "Y10", "label": "Opening balance", "amount": "+500.00", "currency": "EUR"}
+{"document_id": "row-boundary", "page_number": 2, "statement_id": "FICT-A12", "row_id": "Y20", "label": "Closing adjustments", "amount": "-12.70", "currency": "EUR"}
+{"document_id": "row-boundary", "page_number": 2, "statement_id": "FICT-A12", "row_id": "Y30", "label": "Separate fee", "amount": "+7.30", "currency": "EUR"}
+{"document_id": "scan-with-footer", "page_number": 1, "statement_id": "FICT-B11", "row_id": "S10", "label": "Returned deposit", "amount": "-381.29", "currency": "EUR"}
+{"document_id": "scan-with-footer", "page_number": 1, "statement_id": "FICT-B11", "row_id": "S20", "label": "Bank credit", "amount": "+562.47", "currency": "EUR"}
+{"document_id": "swap-control", "page_number": 1, "statement_id": "FICT-C11", "row_id": "P10", "label": "Deposit retained", "amount": "-19.75", "currency": "EUR"}
+{"document_id": "swap-control", "page_number": 1, "statement_id": "FICT-C11", "row_id": "P20", "label": "Fee reversed", "amount": "+120.50", "currency": "EUR"}
+{"document_id": "statement-boundary", "page_number": 1, "statement_id": "FICT-D11", "row_id": "R10", "label": "Service charge", "amount": "-8.50", "currency": "USD"}
+{"document_id": "statement-boundary", "page_number": 1, "statement_id": "FICT-D11", "row_id": "R20", "label": "Monthly adjustment", "amount": "+8.50", "currency": "USD"}
+{"document_id": "statement-boundary", "page_number": 2, "statement_id": "FICT-D12", "row_id": "R10", "label": "Service charge", "amount": "-8.50", "currency": "EUR"}
+{"document_id": "statement-boundary", "page_number": 2, "statement_id": "FICT-D12", "row_id": "R20", "label": "Monthly adjustment", "amount": "+8.50", "currency": "EUR"}
