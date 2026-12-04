@@ -52,4 +52,6 @@ Use the Traditional Chinese Noto Sans CJK Regular face (face 3 in the Debian TTC
 
 评分退出码 0 只代表报告生成成功，是否全对请看 `grounded_rows` 与 `findings`。金额应保留正负号，等价的 Unicode 负号可归一化，但不能省略符号。用 Windows PowerShell 5.1 复现时，直接运行上面的 Python 命令保存无 BOM 的 UTF-8；不要用 `>` 转存。
 
-The benchmark is independent of the page-triage tool. The four PDFs can be rebuilt locally; Hugging Face distribution is pending and will be linked here once live.
+The benchmark is independent of the page-triage tool. Download the four original PDFs, labels, and checksums from the [Hugging Face dataset](https://huggingface.co/datasets/yzc666/pdf-row-grounding-mini-benchmark) ([v0.1 files](https://huggingface.co/datasets/yzc666/pdf-row-grounding-mini-benchmark/tree/39ac64e1e937e49892db99ca2d80dd65aeafc9cf)), or rebuild the PDFs locally. The Hub labels use root-level PDF paths; the scoring fields are unchanged.
+
+可从 [Hugging Face 数据集](https://huggingface.co/datasets/yzc666/pdf-row-grounding-mini-benchmark) 下载样例、标注与校验清单，也可以按上面的命令在本地重建 PDF。
