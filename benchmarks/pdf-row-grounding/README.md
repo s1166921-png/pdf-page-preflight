@@ -22,19 +22,22 @@ The oracle has 13/13 exact rows. The swapped fixture has 13/13 page-linked signe
 
 Optional PDF baseline (requires Poppler). Rebuild the four PDFs with the command below, then point this baseline at the generated pdfs folder. The supplied predictions and scores can be checked immediately, without PDFs:
 
-    python native_lines.py regenerated/pdfs
+    python -c "from pathlib import Path; import subprocess, sys; Path('native-local.jsonl').write_bytes(subprocess.check_output([sys.executable, '-E', '-X', 'utf8', 'native_lines.py', 'regenerated/pdfs']))"
+    python score.py labels.jsonl native-local.jsonl
 
-The script prints JSONL and handles only this fixture's printed format. The included native-predictions.jsonl and native-results.json were obtained with Poppler 25.03.0: 10/13 exact rows, missing two scanned rows and the wrapped row. Save stdout as UTF-8 if you regenerate it, then run: python score.py labels.jsonl native-predictions.jsonl. This is a visual-line heuristic, not a result for all Poppler configurations or PDFs.
+This writes UTF-8 without a byte order mark (BOM) and leaves the included predictions untouched. Avoid redirecting the runner with `>` in Windows PowerShell 5.1, where it writes UTF-16LE; `-Encoding UTF8` adds a BOM. The included `native-predictions.jsonl` and `native-results.json` were obtained with Poppler 25.03.0: 10/13 exact rows, missing two scanned rows and the wrapped row. The optional adapter looks for ASCII signed amounts in this fixture's printed format; it is not a general Poppler or PDF extraction result.
 
 ## Your parser
 
-Export one UTF-8 JSON object per predicted row. Use visible statement and row IDs, one-based PDF page number, full English label, amount as a decimal string with the printed sign, and three-letter currency. Do not copy labels into predictions.
+Export one UTF-8 JSON object per predicted row. Use visible statement and row IDs, one-based PDF page number, full English label, amount as a decimal string with the printed sign, and three-letter currency. Do not copy labels into predictions. Sign presence and polarity must match: `−12.70` and `-12.70` normalize to the same value, but unsigned `12.70` is not equivalent to either signed form.
 
     {"document_id":"row-boundary","page_number":1,"statement_id":"FICT-A11","row_id":"X20","label":"Closing adjustments for this period","amount":"-12.70","currency":"EUR"}
 
 - **Grounded row:** document, page, statement ID, row ID, full English label, signed value and currency must match after Unicode and whitespace normalization. A duplicate prediction key is ambiguous, even if one copy is right.
 - **Amount token:** bag-of-values overlap for signed values in exported rows on the same document/page, ignoring labels, currency and statement IDs. This is not unrestricted raw OCR recall.
 - The label_zh field is reference only. Chinese transcription, source-cell coordinates, and generalisation are not scored in v0.1.
+
+An exit code of 0 means the scorer produced a valid report, not that all rows matched. Check `grounded_rows` and `findings`; a perfect run has no false positives or false negatives.
 
 ## Rebuild
 
@@ -46,5 +49,7 @@ Use the Traditional Chinese Noto Sans CJK Regular face (face 3 in the Debian TTC
 ## 中文说明
 
 这是一组虚构的 PDF 文档解析评测：跨行标签、扫描正文配可复制页脚、数字正确但归错行、跨页不同账单误合并。评分同时检查金额和原页、账单、行、说明、币种是否对应，不把「金额找到」当「整行读对」。标准答案在 labels.jsonl，故意错行的输出在 swap-predictions.jsonl。第一版只评分英文说明。仅发布原创虚构数据，不包含任何公司或客户材料。
+
+评分退出码 0 只代表报告生成成功，是否全对请看 `grounded_rows` 与 `findings`。金额应保留正负号，等价的 Unicode 负号可归一化，但不能省略符号。用 Windows PowerShell 5.1 复现时，直接运行上面的 Python 命令保存无 BOM 的 UTF-8；不要用 `>` 转存。
 
 The benchmark is independent of the page-triage tool. The four PDFs can be rebuilt locally; Hugging Face distribution is pending and will be linked here once live.
