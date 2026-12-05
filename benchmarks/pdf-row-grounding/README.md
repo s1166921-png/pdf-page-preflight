@@ -25,6 +25,8 @@ Optional PDF baseline (requires Poppler). Rebuild the four PDFs with the command
     python -c "from pathlib import Path; import subprocess, sys; Path('native-local.jsonl').write_bytes(subprocess.check_output([sys.executable, '-E', '-X', 'utf8', 'native_lines.py', 'regenerated/pdfs']))"
     python score.py labels.jsonl native-local.jsonl
 
+Use a folder with exactly the four fixture PDFs. The runner checks their names and the six expected page boundaries before writing any predictions. It reports processed pages and emitted rows per PDF on stderr. The scanned fixture is processed even when it emits zero rows. Missing or extra PDFs, extraction errors, and page-count mismatches stop the run with exit code 2. The scorer still accepts an empty prediction file from a completed run.
+
 This writes UTF-8 without a byte order mark (BOM) and leaves the included predictions untouched. Avoid redirecting the runner with `>` in Windows PowerShell 5.1, where it writes UTF-16LE; `-Encoding UTF8` adds a BOM. The included `native-predictions.jsonl` and `native-results.json` were obtained with Poppler 25.03.0: 10/13 exact rows, missing two scanned rows and the wrapped row. The optional adapter looks for ASCII signed amounts in this fixture's printed format; it is not a general Poppler or PDF extraction result.
 
 ## Your parser
