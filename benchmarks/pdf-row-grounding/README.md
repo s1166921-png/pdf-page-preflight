@@ -35,6 +35,18 @@ Use a folder with exactly the four fixture PDFs. The runner checks their names a
 
 This writes UTF-8 without a byte order mark (BOM) and leaves the included predictions untouched. Avoid redirecting the runner with `>` in Windows PowerShell 5.1, where it writes UTF-16LE; `-Encoding UTF8` adds a BOM. The included `native-predictions.jsonl` and `native-results.json` were obtained with Poppler 25.03.0: 10/13 exact rows, missing two scanned rows and the wrapped row. The optional adapter looks for ASCII signed amounts in this fixture's printed format; it is not a general Poppler or PDF extraction result.
 
+## Verify a native baseline run
+
+Use [the public files at the pinned dataset revision](https://huggingface.co/datasets/yzc666/pdf-row-grounding-mini-benchmark/tree/39ac64e1e937e49892db99ca2d80dd65aeafc9cf). Download the four PDFs to one local folder and the original Hub `labels.jsonl` to the path you pass via `--labels`. With Poppler available:
+
+```sh
+python run_receipt.py pinned-pdfs --labels pinned-pdfs/labels.jsonl
+```
+
+The JSON receipt records input SHA-256 values, the engine and adapter fingerprints, every page's emitted-row count, the exact predictions and their fingerprint, and the score. A scanned page processed without a recognized row is `processed_zero`, not a missing page. On the pinned corpus, Poppler 25.03.0 returned 10/13 exact rows. Replacing the one-page scanned PDF with a same-name blank preserved the score in a test but failed the default SHA-256 check before extraction. For regenerated files, explicitly pass `--local`; any differing originals or labels are identified in the result. Exit 0 means a receipt was generated, not that the score passed or the files are guaranteed to be authentic outside this reference corpus. The receipt is not signed.
+
+本地运行，不上传文件。默认核对四个 PDF 和标注的字节指纹；同名同页数也不能冒充固定原件。再生成样本可用 `--local`，报告会标记实际有差异的文件。校验原件和记录运行结果不等于账务审核。
+
 ## Your parser
 
 Export one UTF-8 JSON object per predicted row. Use visible statement and row IDs, one-based PDF page number, full English label, amount as a decimal string with the printed sign, and three-letter currency. Do not copy labels into predictions. Sign presence and polarity must match: `−12.70` and `-12.70` normalize to the same value, but unsigned `12.70` is not equivalent to either signed form.
