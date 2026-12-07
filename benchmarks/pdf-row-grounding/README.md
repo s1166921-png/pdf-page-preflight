@@ -12,7 +12,13 @@
 
 ## Quick start
 
-Python 3.10+ is enough to score, with no packages or network.
+From this folder, run the [side-by-side control](quick_check.py) with Python 3.10+. It needs no PDFs, OCR models, packages, or network.
+
+```sh
+python quick_check.py
+```
+
+Both runs find all 13 signed amount tokens. Swapping two amounts drops exact rows from 13 to 11; the output tells you which rows failed. To inspect the full JSON reports or run the tests:
 
     python score.py labels.jsonl oracle.jsonl
     python score.py labels.jsonl swap-predictions.jsonl
