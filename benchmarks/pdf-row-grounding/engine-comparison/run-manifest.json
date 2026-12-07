@@ -1,0 +1,113 @@
+{
+  "dataset": {
+    "dataset": "https://huggingface.co/datasets/yzc666/pdf-row-grounding-mini-benchmark",
+    "revision": "39ac64e1e937e49892db99ca2d80dd65aeafc9cf"
+  },
+  "inputs_sha256": {
+    "labels.jsonl": "fb473ca176f0cbae1a8f4b0307fc369dd4a84c3038f2549476e63d0224796a0e",
+    "row-boundary.pdf": "b3f006e9d4cce3d3fd2c815b0f5f2df51bd14679a93863f882bee83cd0944c08",
+    "scan-with-footer.pdf": "dd182976510f3992d45d81e4225bba1595118252305e4a10d4f8ac2dc1b5a787",
+    "statement-boundary.pdf": "8933767a8e545ba6911555ae03e57eeff83413db18a5015e7f9866f5c4622bc0",
+    "swap-control.pdf": "d29f5d26511c0aaa96758c94121536aed204fae13363eac1cab269e611e9b9ce"
+  },
+  "scorer_sha256": "a3573117bdc39f0eaaf93681f21d670057d54393860209135e3d570f8ffc752f",
+  "files": {
+    "run_full.py": "de3766b3b8d820b423c9cc814797a0e1096d87598355d06011ee7d161efc76bb",
+    "read_full.py": "c8a81f350fd891bd45e55ebe2b82300b2611a708a6a0cc246b233177ad2af213",
+    "full-predictions.jsonl": "cab292a2020d000f9469bf3c9dd5448701e52b70f8f849ef48612ac7cae88ad1",
+    "paddle-score.json": "57566ca86a15b70d6d162b8f6f0c8cda163b2671e57511bdbe8dff07a4bf0558"
+  },
+  "poppler": {
+    "engine": "pdftotext version 25.03.0",
+    "metrics": {
+      "true_positive": 10,
+      "false_positive": 0,
+      "false_negative": 3,
+      "recall": 0.7692307692307693,
+      "precision": 1.0
+    },
+    "prediction_stdout_sha256": "b87bfe91bef41d7a959a861c5fcd1bdc3be946bec9fb5a6cac7bc25e6a1d2273",
+    "adapter_sha256": "e05cbab85b8b4a45ecc1b48eb54da5de4ab8fa4c0c9220fff773f39d9c18bd00"
+  },
+  "paddle": {
+    "engine": "PaddleOCR 3.8.0 / VL 1.8 + PP-DocLayoutV4",
+    "metrics": {
+      "true_positive": 13,
+      "false_positive": 0,
+      "false_negative": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    }
+  },
+  "cases": [
+    {
+      "document": "row-boundary",
+      "rows": 5,
+      "native_exact": 4,
+      "paddle_exact": 5
+    },
+    {
+      "document": "scan-with-footer",
+      "rows": 2,
+      "native_exact": 0,
+      "paddle_exact": 2
+    },
+    {
+      "document": "statement-boundary",
+      "rows": 4,
+      "native_exact": 4,
+      "paddle_exact": 4
+    },
+    {
+      "document": "swap-control",
+      "rows": 2,
+      "native_exact": 2,
+      "paddle_exact": 2
+    }
+  ],
+  "paired": {
+    "preserved_exact_rows": 10,
+    "recovered_rows": 3,
+    "regressed_rows": 0,
+    "native_complete_pdfs": 2,
+    "paddle_complete_pdfs": 4
+  },
+  "pages": [
+    {
+      "file": "row-boundary.pdf",
+      "page": 1,
+      "native_exact": 1,
+      "paddle_exact": 2
+    },
+    {
+      "file": "row-boundary.pdf",
+      "page": 2,
+      "native_exact": 3,
+      "paddle_exact": 3
+    },
+    {
+      "file": "scan-with-footer.pdf",
+      "page": 1,
+      "native_exact": 0,
+      "paddle_exact": 2
+    },
+    {
+      "file": "statement-boundary.pdf",
+      "page": 1,
+      "native_exact": 2,
+      "paddle_exact": 2
+    },
+    {
+      "file": "statement-boundary.pdf",
+      "page": 2,
+      "native_exact": 2,
+      "paddle_exact": 2
+    },
+    {
+      "file": "swap-control.pdf",
+      "page": 1,
+      "native_exact": 2,
+      "paddle_exact": 2
+    }
+  ]
+}

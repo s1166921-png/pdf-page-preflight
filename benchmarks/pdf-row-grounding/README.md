@@ -47,6 +47,10 @@ The JSON receipt records input SHA-256 values, the engine and adapter fingerprin
 
 本地运行，不上传文件。默认核对四个 PDF 和标注的字节指纹；同名同页数也不能冒充固定原件。再生成样本可用 `--local`，报告会标记实际有差异的文件。校验原件和记录运行结果不等于账务审核。
 
+## Engine comparison
+
+[See the pinned Poppler vs PaddleOCR-VL 1.8 run](engine-comparison/README.md): exact rows and complete PDFs by fixture, saved predictions, and reproduction steps.
+
 ## Your parser
 
 Export one UTF-8 JSON object per predicted row. Use visible statement and row IDs, one-based PDF page number, full English label, amount as a decimal string with the printed sign, and three-letter currency. Do not copy labels into predictions. Sign presence and polarity must match: `−12.70` and `-12.70` normalize to the same value, but unsigned `12.70` is not equivalent to either signed form.

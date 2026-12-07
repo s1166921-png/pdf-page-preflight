@@ -1,0 +1,18 @@
+{
+  "grounded_rows": {
+    "true_positive": 13,
+    "false_positive": 0,
+    "false_negative": 0,
+    "recall": 1.0,
+    "precision": 1.0
+  },
+  "amount_tokens_on_page": {
+    "true_positive": 13,
+    "false_positive": 0,
+    "false_negative": 0,
+    "recall": 1.0,
+    "precision": 1.0
+  },
+  "duplicate_prediction_keys": 0,
+  "findings": []
+}
