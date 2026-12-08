@@ -51,6 +51,10 @@ The JSON receipt records input SHA-256 values, the engine and adapter fingerprin
 
 [See the pinned Poppler vs PaddleOCR-VL 1.8 run](engine-comparison/README.md): exact rows and complete PDFs by fixture, saved predictions, and reproduction steps.
 
+## Selective OCR
+
+[Reproduce the same-size bitmap and vector-outline controls](selective-ocr/README.md). They expose missing amounts, stale signs, and the risk of overwriting correct native text with OCR. Separate from the fixed 13-row benchmark.
+
 ## Your parser
 
 Export one UTF-8 JSON object per predicted row. Use visible statement and row IDs, one-based PDF page number, full English label, amount as a decimal string with the printed sign, and three-letter currency. Do not copy labels into predictions. Sign presence and polarity must match: `−12.70` and `-12.70` normalize to the same value, but unsigned `12.70` is not equivalent to either signed form.
