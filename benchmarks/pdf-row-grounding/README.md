@@ -55,6 +55,10 @@ The JSON receipt records input SHA-256 values, the engine and adapter fingerprin
 
 [Reproduce the same-size bitmap and vector-outline controls](selective-ocr/README.md). They expose missing amounts, stale signs, and the risk of overwriting correct native text with OCR. Separate from the fixed 13-row benchmark.
 
+## Source crop checks
+
+[Reproduce the wrong-page and clipped-sign controls](source-crop/README.md). Two amount-only images can be identical even when the pages belong to different currencies. This evidence check is separate from the 13-row score.
+
 ## Your parser
 
 Export one UTF-8 JSON object per predicted row. Use visible statement and row IDs, one-based PDF page number, full English label, amount as a decimal string with the printed sign, and three-letter currency. Do not copy labels into predictions. Sign presence and polarity must match: `−12.70` and `-12.70` normalize to the same value, but unsigned `12.70` is not equivalent to either signed form.
