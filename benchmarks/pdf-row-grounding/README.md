@@ -59,6 +59,10 @@ The JSON receipt records input SHA-256 values, the engine and adapter fingerprin
 
 [Reproduce the wrong-page and clipped-sign controls](source-crop/README.md). Two amount-only images can be identical even when the pages belong to different currencies. This evidence check is separate from the 13-row score.
 
+## Signed PDF revisions
+
+[Reproduce a one-character sign reversal and same-file replay across books](signed-revision/README.md). A near-identical page can reverse a signed amount; the same bytes can also be valid input for a separate book.
+
 ## Your parser
 
 Export one UTF-8 JSON object per predicted row. Use visible statement and row IDs, one-based PDF page number, full English label, amount as a decimal string with the printed sign, and three-letter currency. Do not copy labels into predictions. Sign presence and polarity must match: `−12.70` and `-12.70` normalize to the same value, but unsigned `12.70` is not equivalent to either signed form.
