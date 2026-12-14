@@ -1,0 +1,16 @@
+{
+  "page_index": 1,
+  "page_count": 2,
+  "parsing_res_list": [
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Description</td><td>USD</td></tr><tr><td>Platform fee</td><td>+40.00</td></tr><tr><td>Fee reversal</td><td>-40.00</td></tr><tr><td>Handling</td><td>+5.00</td></tr></table>",
+      "block_bbox": [
+        78,
+        99,
+        782,
+        312
+      ]
+    }
+  ]
+}
