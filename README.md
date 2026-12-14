@@ -38,6 +38,8 @@ python preflight.py examples/demo.pdf
 
 [PDF Row Grounding Mini-Benchmark](benchmarks/pdf-row-grounding) 检查金额是否归到正确行。可直接复现：金额全部命中时，结果仍可能错行。独立评测，不是 PDF 预检器的输出。
 
+[PDF Row Coverage](benchmarks/pdf-row-coverage) 核对跨页前后的原始行：虚构账单合计仍是 105 美元，但明细从 6 行变 4 行。可离线复现。
+
 ## English
 
 Offline page-level screening for PDF extraction workflows. It reports page numbers, character counts, and image signals without emitting extracted content or modifying the input. Raster image bounds that cover enough of the page (including tiles), together with searchable text, trigger review; a text signal does not establish complete extraction. This is a heuristic, not OCR or table validation. It uses the locally installed [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) backend. Open only PDFs you trust.
