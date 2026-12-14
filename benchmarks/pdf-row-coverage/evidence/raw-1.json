@@ -1,0 +1,26 @@
+{
+  "page_index": 0,
+  "page_count": 2,
+  "parsing_res_list": [
+    {
+      "block_label": "paragraph_title",
+      "block_content": "Fictional warehouse statement",
+      "block_bbox": [
+        74,
+        105,
+        551,
+        141
+      ]
+    },
+    {
+      "block_label": "table",
+      "block_content": "<table><tr><td>Description</td><td>USD</td></tr><tr><td>Platform fee</td><td>+40.00</td></tr><tr><td>Fee reversal</td><td>-40.00</td></tr><tr><td>Advertising</td><td>+100.00</td></tr></table>",
+      "block_bbox": [
+        77,
+        598,
+        782,
+        812
+      ]
+    }
+  ]
+}
