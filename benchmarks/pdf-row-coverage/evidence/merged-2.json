@@ -1,0 +1,18 @@
+{
+  "page_index": 1,
+  "page_count": 2,
+  "parsing_res_list": [
+    {
+      "block_label": "table",
+      "block_content": "",
+      "block_bbox": [
+        78,
+        99,
+        782,
+        312
+      ],
+      "global_block_id": 2,
+      "global_group_id": 1
+    }
+  ]
+}
