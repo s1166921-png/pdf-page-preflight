@@ -8,17 +8,38 @@ both totals are USD 105. The newer document-level path was not tested.
 
 ## Try it (Python 3.10+, no packages)
 
-From this directory:
+先复现漏行 / Reproduce the missing rows first.
+
+[下载 ZIP / Download ZIP](https://github.com/s1166921-png/pdf-page-preflight/archive/refs/heads/main.zip)
+或克隆仓库 / or clone the repository. 在项目根目录运行 / From the repository root:
+
+```sh
+python -E benchmarks/pdf-row-coverage/verify_evidence.py
+```
+
+预期结果 / Expected result: **6 → 4 rows, both totals USD 105**.
+漏行位置 / Missing origins: page 2, block 1, rows 2 and 3.
+This replays saved evidence and exits 0 when it matches the expected result; it does not rerun OCR.
+
+### 逐行诊断 / Row diagnostics
+
+下面的命令从本案例目录分别运行 / Run the following commands separately from this benchmark directory.
+The first command intentionally exits 1 when it detects missing rows.
 
 ```sh
 python row_coverage.py examples/same-total-missing-rows.json
+```
+
+对照与测试 / Control and tests:
+
+```sh
 python row_coverage.py examples/normal-join.json
 python -m unittest -v
 ```
 
-The first command reports `review` (exit 1), with two `missing_row` issues
-at source page 2, block 1, table rows 2 and 3. The second returns `match`
-(exit 0), including two equal-looking fee transactions with distinct origins.
+The missing-rows fixture reports `review` (exit 1), with two `missing_row`
+issues at source page 2, block 1, table rows 2 and 3. The normal-join control
+returns `match` (exit 0), retaining two equal-looking fees with distinct origins.
 Exit 2 means malformed input. `examples/unknown-origin.json` demonstrates that
 equal values do not prove a match when lineage is absent.
 
@@ -52,7 +73,7 @@ generates vouchers, or writes to an accounting system.
   fixture. In particular, the surviving Handling row is known to be from
   page 2 because the fixture was generated, not because its merged block
   carried row-level provenance.
-- `python verify_evidence.py` independently verifies the fixture's 6→4
+- `python -E verify_evidence.py` (from this directory) independently verifies the fixture's 6→4
   result and the USD 105 totals without rerunning OCR.
 - [PaddleX 3.8.0 basic merge implementation](https://github.com/PaddlePaddle/PaddleX/blob/v3.8.0/paddlex/inference/pipelines/layout_parsing/merge_table.py) ·
   [Synthetic datasets on Hugging Face](https://huggingface.co/datasets/yzc666/pdf-row-grounding-mini-benchmark)
